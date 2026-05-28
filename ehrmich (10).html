@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ehrmich — Elite Artist Management</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Syncopate:wght@400;700&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ============================================================
+   EHRMICH — LUXURY ARTIST MANAGEMENT
+   Design: Cinematic dark luxury · Rolex/Apple/OVO inspired
+   ============================================================ */
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box }
+
+:root {
+  --ink:       #f8faf8;
+  --ink2:      #f0f4f0;
+  --ink3:      #e6ede6;
+  --ink4:      #dce6dc;
+  --ink5:      #d0ddd0;
+  --line:      rgba(0,0,0,0.08);
+  --line2:     rgba(0,0,0,0.13);
+  --silver:    #4a5e4a;
+  --silver2:   #1e2e1e;
+  --white:     #0a110a;
+  --gold:      #1a3d1a;
+  --gold2:     #254d25;
+  --gold3:     #2e6b2e;
+  --goldglow:  rgba(26,61,26,0.30);
+  --goldglow2: rgba(26,61,26,0.12);
+  --accent:    #1a3d1a;
+  --accent2:   #254d25;
+  --accentlit: #2e7d32;
+  --accentglow:rgba(26,61,26,0.30);
+
+  --font-display: 'Cormorant Garamond', serif;
+  --font-title:   'Syncopate', sans-serif;
+  --font-body:    'Jost', sans-serif;
+}
+
+html { scroll-behavior:smooth; font-size:16px }
+
+body {
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 3px }
+::-webkit-scrollbar-track { background: var(--ink) }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px }
+
+/* ── SELECTION ── */
+::selection { background: var(--accent); color: var(--ink) }
+
+/* ─────────────────────────────────────────
+   NOISE GRAIN OVERLAY
+───────────────────────────────────────── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.3;
+}
+
+/* ─────────────────────────────────────────
+   NAVIGATION
+───────────────────────────────────────── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  padding: 1.6rem 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: all 0.5s ease;
+}
+nav.scrolled {
+  background: rgba(250,250,250,0.96);
+  backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--line);
+  padding: 1.1rem 6%;
+}
+
+.nav-logo {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  letter-spacing: 6px;
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 700;
+}
+.nav-logo em { color: var(--accentlit); font-style: normal }
+
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  color: var(--silver);
+  text-decoration: none;
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 300;
+  transition: color 0.3s;
+  font-family: var(--font-body);
+}
+.nav-links a:hover { color: var(--accentlit) }
+
+.nav-cta {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: #111118;
+  background: var(--accent);
+  border: none;
+  padding: 0.65rem 1.6rem;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.nav-cta:hover {
+  background: var(--accent2);
+  box-shadow: 0 0 30px var(--accentglow);
+}
+
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none; padding:4px }
+.hamburger span { display:block; width:22px; height:1px; background:var(--silver); transition:0.3s }
+
+/* ─────────────────────────────────────────
+   HERO
+───────────────────────────────────────── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 0 6%;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 70% 30%, rgba(26,61,26,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, rgba(26,61,26,0.06) 0%, transparent 55%),
+    ;
+}
+
+/* Cinematic horizontal lines */
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hero-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,0,0,0.15), transparent);
+  animation: lineFade 8s ease-in-out infinite;
+}
+.hero-line:nth-child(1) { top: 20%; animation-delay: 0s }
+.hero-line:nth-child(2) { top: 50%; animation-delay: 2s }
+.hero-line:nth-child(3) { top: 80%; animation-delay: 4s }
+
+@keyframes lineFade {
+  0%, 100% { opacity: 0; transform: scaleX(0.3) }
+  50% { opacity: 1; transform: scaleX(1) }
+}
+
+/* Large background text */
+.hero-bg-text {
+  position: absolute;
+  font-family: var(--font-title);
+  font-size: clamp(12rem, 25vw, 22rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(26,61,26,0.22);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accentlit);
+  font-weight: 300;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.3s forwards;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 40px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 10vw, 10rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 0.3rem;
+  opacity: 0;
+  animation: fadeUp 1.2s ease 0.5s forwards;
+}
+.hero-h1 .line2 {
+  display: block;
+  font-style: italic;
+  color: var(--accentlit);
+  font-weight: 300;
+  padding-left: 8%;
+}
+.hero-h1 .line3 {
+  display: block;
+  font-size: clamp(1.2rem, 2.5vw, 2.2rem);
+  font-weight: 300;
+  color: var(--silver);
+  font-style: normal;
+  font-family: var(--font-body);
+  letter-spacing: 8px;
+  text-transform: uppercase;
+  padding-top: 2rem;
+  padding-left: 1%;
+}
+
+.hero-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  animation: fadeUp 1s ease 1s forwards;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.hero-desc {
+  max-width: 380px;
+  font-size: 0.9rem;
+  color: var(--silver);
+  font-weight: 300;
+  line-height: 1.9;
+  letter-spacing: 0.3px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
+.btn-gold {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: #111118;
+  background: var(--accent);
+  border: none;
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+  transform: translateX(-100%);
+  transition: 0.5s;
+}
+.btn-gold:hover::after { transform: translateX(100%) }
+.btn-gold:hover { background: var(--accent2); box-shadow: 0 0 40px var(--accentglow) }
+
+.btn-ghost {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--silver);
+  background: transparent;
+  border: 1px solid var(--line2);
+  padding: 1rem 2.5rem;
+  cursor: pointer;
+  transition: all 0.4s;
+}
+.btn-ghost:hover { border-color: var(--accentlit); color: var(--accentlit) }
+
+.hero-stats {
+  display: flex;
+  gap: 0;
+  opacity: 0;
+  animation: fadeUp 1s ease 1.2s forwards;
+  margin-top: 4rem;
+}
+.hero-stat {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  border-right: 1px solid var(--line);
+  text-align: center;
+  min-width: 120px;
+}
+.hero-stat:last-child { border-right: none }
+.hero-stat-n {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--accentlit);
+  line-height: 1;
+  display: block;
+}
+.hero-stat-l {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--silver);
+  font-weight: 300;
+  margin-top: 0.4rem;
+  display: block;
+}
+
+/* Scroll indicator */
+.scroll-cue {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 6%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.4;
+}
+.scroll-cue span {
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--silver);
+  writing-mode: vertical-rl;
+  font-family: var(--font-body);
+}
+.scroll-track {
+  width: 1px;
+  height: 60px;
+  background: var(--line2);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-track::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 30px;
+  background: var(--accent);
+  animation: scrollDown 2s ease-in-out infinite;
+}
+@keyframes scrollDown {
+  0% { transform: translateY(-30px) }
+  100% { transform: translateY(60px) }
+}
+
+/* ─────────────────────────────────────────
+   SECTIONS — BASE
+───────────────────────────────────────── */
+.section { padding: 8rem 6% }
+
+.s-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.6rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--accentlit);
+  font-family: var(--font-body);
+  font-weight: 300;
+  margin-bottom: 1.5rem;
+}
+.s-label::before {
+  content: '';
+  width: 30px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.s-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+.s-title em {
+  font-style: italic;
+  color: var(--accentlit);
+}
+
+.s-body {
+  font-size: 0.9rem;
+  color: var(--silver);
+  font-weight: 300;
+  line-height: 2;
+  max-width: 520px;
+  letter-spacing: 0.3px;
+}
+
+/* ─────────────────────────────────────────
+   MARQUEE TICKER
+───────────────────────────────────────── */
+.ticker {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 1rem 0;
+  overflow: hidden;
+  background: var(--ink2);
+}
+.ticker-inner {
+  display: flex;
+  white-space: nowrap;
+  animation: ticker 30s linear infinite;
+}
+.ticker-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--silver);
+  letter-spacing: 2px;
+  padding: 0 2rem;
+  flex-shrink: 0;
+}
+.ticker-text span { color: var(--accentlit); margin: 0 1rem }
+@keyframes ticker {
+  0% { transform: translateX(0) }
+  100% { transform: translateX(-50%) }
+}
+
+/* ─────────────────────────────────────────
+   ABOUT
+───────────────────────────────────────── */
+.about { background: var(--ink2) }
+
+.about-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8rem;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.about-manifesto {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--white);
+  letter-spacing: 0.02em;
+  margin: 2.5rem 0;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--accentlit);
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  margin-top: 3rem;
+  border: 1px solid var(--line);
+}
+.pillar {
+  padding: 1.5rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.pillar::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 1px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.5s;
+}
+.pillar:hover::before { width: 100% }
+.pillar:hover { background: rgba(200,169,110,0.03) }
+.pillar:nth-child(even) { border-right: none }
+.pillar:nth-last-child(-n+2) { border-bottom: none }
+
+.pillar-n {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--accentlit);
+  text-transform: uppercase;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+.pillar-t {
+  font-size: 0.82rem;
+  color: var(--silver2);
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+/* Right side visual */
+.about-visual {
+  position: relative;
+}
+.about-visual-card {
+  background: var(--ink3);
+  border: 1px solid var(--line);
+  padding: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+.about-visual-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accentlit), transparent);
+}
+.about-card-num {
+  font-family: var(--font-display);
+  font-size: 8rem;
+  font-weight: 300;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(26,61,26,0.25);
+  line-height: 1;
+  position: absolute;
+  top: 1rem;
+  right: 1.5rem;
+}
+.about-card-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  color: var(--white);
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+.about-card-body {
+  font-size: 0.85rem;
+  color: var(--silver);
+  font-weight: 300;
+  line-height: 2;
+  margin-bottom: 2.5rem;
+}
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.at {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accentlit);
+  border: 1px solid rgba(46,125,50,0.3);
+  padding: 0.35rem 0.9rem;
+  font-family: var(--font-body);
+  font-weight: 300;
+  transition: 0.3s;
+}
+.at:hover { background: rgba(26,61,26,0.12) }
+
+/* Floating accent */
+.about-accent {
+  position: absolute;
+  bottom: -2rem;
+  right: -2rem;
+  width: 200px;
+  height: 200px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  pointer-events: none;
+}
+.about-accent::after {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(46,125,50,0.1);
+  border-radius: 50%;
+}
+
+/* ─────────────────────────────────────────
+   SERVICES
+───────────────────────────────────────── */
+.services { background: var(--ink) }
+
+.services-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 5rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+}
+.svc {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+  cursor: default;
+}
+.svc:nth-child(5n) { border-right: none }
+.svc:nth-child(n+6) { border-bottom: none }
+.svc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(26,61,26,0.06), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.svc:hover::before { opacity: 1 }
+.svc:hover { border-color: rgba(46,125,50,0.25) }
+
+.svc-n {
+  font-family: var(--font-body);
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  color: var(--accentlit);
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  opacity: 0.7;
+}
+.svc-icon {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  opacity: 0.6;
+  display: block;
+}
+.svc-t {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--white);
+  letter-spacing: 1px;
+  margin-bottom: 0.6rem;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+.svc-d {
+  font-size: 0.78rem;
+  color: var(--silver);
+  line-height: 1.7;
+  font-weight: 300;
+}
+
+/* ─────────────────────────────────────────
+   PRICING
+───────────────────────────────────────── */
+.pricing { background: var(--ink2) }
+
+.pricing-header { text-align: center; margin-bottom: 1.5rem }
+
+.currency-switch {
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  margin-bottom: 4rem;
+  border: 1px solid var(--line2);
+  width: fit-content;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cs-btn {
+  background: transparent;
+  border: none;
+  color: var(--silver);
+  padding: 0.6rem 1.4rem;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s;
+  border-right: 1px solid var(--line2);
+  font-weight: 300;
+}
+.cs-btn:last-child { border-right: none }
+.cs-btn.active { background: var(--accent); color: #111118; font-weight: 400 }
+.cs-btn:not(.active):hover { color: var(--accentlit) }
+
+.plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+}
+
+.plan {
+  padding: 3.5rem 2.5rem;
+  border-right: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s;
+}
+.plan:last-child { border-right: none }
+
+.plan.exec {
+  background: #e8f0e8;
+}
+.plan.exec::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accentlit), transparent);
+}
+
+.plan-tier {
+  font-family: var(--font-body);
+  font-size: 0.58rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+.plan.exec .plan-tier { color: var(--accentlit) }
+
+.plan-price-wrap {
+  margin-bottom: 0.5rem;
+}
+.plan-price {
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+  display: block;
+}
+.plan.exec .plan-price { color: var(--accentlit) }
+.plan-period {
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  color: var(--silver);
+  text-transform: uppercase;
+  font-weight: 300;
+  display: block;
+  margin-top: 0.5rem;
+  margin-bottom: 2.5rem;
+  font-family: var(--font-body);
+}
+
+.plan-divider {
+  height: 1px;
+  background: var(--line);
+  margin-bottom: 2rem;
+}
+
+.plan-features {
+  list-style: none;
+  margin-bottom: 3rem;
+}
+.plan-features li {
+  padding: 0.65rem 0;
+  font-size: 0.82rem;
+  color: var(--silver);
+  font-weight: 300;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  line-height: 1.5;
+}
+.plan-features li::before {
+  content: '—';
+  color: var(--accentlit);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+  opacity: 0.7;
+}
+.plan.exec .plan-features li { color: var(--silver2) }
+
+/* Elite badge */
+.exec-badge {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  font-family: var(--font-body);
+  font-size: 0.5rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #111118;
+  background: var(--accent);
+  padding: 0.3rem 0.8rem;
+  font-weight: 400;
+}
+
+/* Glow behind exec card */
+.plan.exec::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 200px;
+  background: radial-gradient(ellipse at 50% 100%, rgba(26,61,26,0.10), transparent);
+  pointer-events: none;
+}
+
+.plan-btn {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 400;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.4s;
+  border: 1px solid var(--line2);
+  background: transparent;
+  color: var(--silver);
+  position: relative;
+  overflow: hidden;
+}
+.plan.exec .plan-btn {
+  border-color: var(--accentlit);
+  color: var(--accentlit);
+}
+.plan-btn:hover {
+  border-color: var(--accentlit);
+  color: #111118;
+  background: var(--accent);
+  box-shadow: 0 0 40px var(--accentglow);
+}
+.plan.exec .plan-btn:hover {
+  background: var(--accent);
+  box-shadow: 0 0 60px var(--accentglow);
+}
+
+/* WhatsApp note */
+.wa-note {
+  text-align: center;
+  margin-top: 3rem;
+  font-size: 0.78rem;
+  color: var(--silver2);
+  font-weight: 300;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.wa-note span { color: var(--accentlit); font-size: 1rem }
+
+/* ─────────────────────────────────────────
+   TESTIMONIALS
+───────────────────────────────────────── */
+.testimonials { background: var(--ink) }
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--line);
+  margin-top: 4rem;
+}
+.testi {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid var(--line);
+  position: relative;
+  transition: background 0.4s;
+}
+.testi:last-child { border-right: none }
+.testi:hover { background: rgba(200,169,110,0.02) }
+
+.testi-mark {
+  font-family: var(--font-display);
+  font-size: 4rem;
+  color: var(--accentlit);
+  opacity: 0.2;
+  line-height: 1;
+  margin-bottom: 1.5rem;
+  display: block;
+}
+.testi-text {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-weight: 300;
+  color: var(--silver2);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+.testi-author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.testi-av {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--accentlit);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  color: var(--accentlit);
+  font-family: var(--font-body);
+  letter-spacing: 1px;
+  flex-shrink: 0;
+}
+.testi-name {
+  font-size: 0.75rem;
+  color: var(--white);
+  font-weight: 400;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+.testi-role {
+  font-size: 0.65rem;
+  color: var(--silver);
+  font-weight: 300;
+  margin-top: 0.1rem;
+  font-family: var(--font-body);
+}
+
+/* ─────────────────────────────────────────
+   FAQ
+───────────────────────────────────────── */
+.faq { background: var(--ink2) }
+
+.faq-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 8rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.faq-list { margin-top: 1rem }
+.faq-item { border-bottom: 1px solid var(--line) }
+.faq-q {
+  width: 100%;
+  background: none;
+  border: none;
+  color: var(--white);
+  text-align: left;
+  padding: 1.5rem 0;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+.faq-q:hover { color: var(--accentlit) }
+.faq-arrow {
+  color: var(--accentlit);
+  font-size: 1rem;
+  transition: transform 0.3s;
+  flex-shrink: 0;
+  font-style: normal;
+  opacity: 0.7;
+}
+.faq-item.open .faq-arrow { transform: rotate(45deg) }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+.faq-item.open .faq-a { max-height: 300px }
+.faq-a p {
+  padding-bottom: 1.5rem;
+  font-size: 0.82rem;
+  color: var(--silver);
+  line-height: 1.9;
+  font-weight: 300;
+}
+
+/* ─────────────────────────────────────────
+   FLOATING WHATSAPP
+───────────────────────────────────────── */
+.wa-float {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.8rem;
+}
+.wa-float-btn {
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 8px 32px rgba(37,211,102,0.3);
+  transition: all 0.3s;
+  border-radius: 50%;
+  animation: waPulse 3s ease-in-out infinite;
+}
+.wa-float-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(37,211,102,0.4);
+}
+@keyframes waPulse {
+  0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.3) }
+  50% { box-shadow: 0 8px 50px rgba(37,211,102,0.5) }
+}
+.wa-label {
+  background: var(--ink3);
+  border: 1px solid var(--line2);
+  color: var(--silver2);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-body);
+  font-weight: 300;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: all 0.3s;
+  pointer-events: none;
+  border-radius: 2px;
+}
+.wa-float:hover .wa-label { opacity: 1; transform: translateX(0) }
+
+/* ─────────────────────────────────────────
+   MODAL — APPLICATION
+───────────────────────────────────────── */
+.modal-bg {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(250,250,250,0.97);
+  z-index: 2000;
+  overflow-y: auto;
+  backdrop-filter: blur(20px);
+}
+.modal-bg.open { display: flex; align-items: flex-start; justify-content: center; padding: 3rem 1rem }
+
+.modal {
+  background: var(--ink2);
+  border: 1px solid var(--line2);
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  margin: auto;
+}
+.modal::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accentlit), transparent);
+}
+
+.modal-head {
+  padding: 2.5rem 3rem 2rem;
+  border-bottom: 1px solid var(--line);
+}
+.modal-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: none;
+  border: none;
+  color: var(--silver);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.3s;
+  line-height: 1;
+}
+.modal-close:hover { color: var(--accentlit) }
+
+.modal-eyebrow {
+  font-size: 0.55rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--accentlit);
+  font-family: var(--font-body);
+  font-weight: 300;
+  margin-bottom: 0.8rem;
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+}
+
+/* Step progress */
+.modal-steps {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 1.5rem 3rem;
+  border-bottom: 1px solid var(--line);
+}
+.ms {
+  flex: 1;
+  text-align: center;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--silver);
+  font-family: var(--font-body);
+  font-weight: 300;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--line2);
+  transition: all 0.3s;
+}
+.ms.active { color: var(--accentlit); border-bottom-color: var(--accentlit) }
+.ms.done { color: rgba(200,169,110,0.5); border-bottom-color: rgba(26,61,26,0.3) }
+
+/* Modal body */
+.modal-body { padding: 2.5rem 3rem }
+
+/* Plan selection */
+.plan-choices { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); margin-bottom: 2rem }
+.plan-choice {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s;
+  position: relative;
+}
+.plan-choice:last-child { border-bottom: none }
+.plan-choice::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.plan-choice.chosen::before { opacity: 1 }
+.plan-choice.chosen,
+.plan-choice:hover { background: rgba(26,61,26,0.06) }
+.pc-name {
+  font-size: 0.75rem;
+  color: var(--white);
+  font-weight: 400;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: var(--font-body);
+}
+.pc-desc {
+  font-size: 0.7rem;
+  color: var(--silver);
+  font-weight: 300;
+  margin-top: 0.2rem;
+  font-family: var(--font-body);
+}
+.pc-price {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--accentlit);
+}
+
+/* Mini form */
+.mform { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line); margin-bottom: 1.5rem }
+.mf-row { display: grid; grid-template-columns: 1fr 1fr; }
+.mf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.mf-group.full { grid-column: 1 / -1; border-right: none }
+.mf-group:last-child { border-bottom: none }
+.mf-group:nth-last-child(2) { border-bottom: none }
+.mf-group:nth-last-child(1) { border-bottom: none }
+.mf-label {
+  font-size: 0.5rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentlit);
+  font-family: var(--font-body);
+  font-weight: 300;
+}
+.mf-group input,
+.mf-group select {
+  background: transparent;
+  border: none;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 300;
+  outline: none;
+  padding: 0.2rem 0;
+}
+.mf-group input::placeholder { color: var(--silver); opacity: 0.4 }
+.mf-group select { cursor: pointer; appearance: none; color: var(--silver) }
+.mf-group select option { background: var(--ink3); color: var(--white) }
+
+/* Even row — remove right border */
+.mf-row .mf-group:nth-child(even) { border-right: none }
+
+.modal-btn-primary {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 400;
+  color: #111118;
+  background: var(--accent);
+  border: none;
+  padding: 1.2rem;
+  cursor: pointer;
+  transition: all 0.4s;
+  margin-top: 0.5rem;
+}
+.modal-btn-primary:hover { background: var(--accent2); box-shadow: 0 0 40px var(--accentglow) }
+
+.modal-btn-back {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-weight: 300;
+  color: var(--silver);
+  background: transparent;
+  border: 1px solid var(--line2);
+  padding: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 0.5rem;
+}
+.modal-btn-back:hover { border-color: var(--accentlit); color: var(--accentlit) }
+
+/* WhatsApp step */
+.wa-step {
+  text-align: center;
+  padding: 1rem 0;
+}
+.wa-step-icon { font-size: 3rem; margin-bottom: 1rem; display: block }
+.wa-step-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white);
+  margin-bottom: 0.8rem;
+}
+.wa-step-body {
+  font-size: 0.82rem;
+  color: var(--silver);
+  font-weight: 300;
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+.wa-big-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  background: #25D366;
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 400;
+  border: none;
+  padding: 1.2rem 2.5rem;
+  cursor: pointer;
+  transition: all 0.4s;
+  text-decoration: none;
+  border-radius: 2px;
+  margin-bottom: 0.5rem;
+}
+.wa-big-btn:hover { background: #1da851; box-shadow: 0 0 40px rgba(37,211,102,0.3) }
+
+/* Success */
+.success-state { text-align: center; padding: 2rem 0 }
+.success-icon-wrap {
+  width: 64px; height: 64px;
+  border: 1px solid var(--accentlit);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 1.5rem;
+}
+.success-title {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: var(--accentlit);
+  margin-bottom: 1rem;
+}
+.success-msg {
+  font-size: 0.85rem;
+  color: var(--silver);
+  font-weight: 300;
+  line-height: 2;
+}
+
+/* ─────────────────────────────────────────
+   FOOTER
+───────────────────────────────────────── */
+footer {
+  background: var(--ink2);
+  border-top: 1px solid var(--line);
+  padding: 5rem 6% 2.5rem;
+}
+
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 2rem;
+}
+
+.footer-logo {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  letter-spacing: 6px;
+  color: var(--white);
+  margin-bottom: 1rem;
+  display: block;
+}
+.footer-logo em { color: var(--accentlit); font-style: normal }
+.footer-tagline {
+  font-size: 0.8rem;
+  color: var(--silver);
+  font-weight: 300;
+  line-height: 1.9;
+  max-width: 230px;
+}
+
+.footer-col h4 {
+  font-size: 0.55rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accentlit);
+  font-family: var(--font-body);
+  font-weight: 300;
+  margin-bottom: 1.2rem;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem }
+.footer-col a {
+  color: var(--silver);
+  text-decoration: none;
+  font-size: 0.78rem;
+  font-weight: 300;
+  transition: color 0.3s;
+  font-family: var(--font-body);
+}
+.footer-col a:hover { color: var(--accentlit) }
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.footer-copy {
+  font-size: 0.7rem;
+  color: var(--silver);
+  font-weight: 300;
+  font-family: var(--font-body);
+  letter-spacing: 0.5px;
+}
+.footer-legal {
+  display: flex;
+  gap: 1.5rem;
+}
+.footer-legal a {
+  color: var(--silver);
+  text-decoration: none;
+  font-size: 0.7rem;
+  font-family: var(--font-body);
+  font-weight: 300;
+  transition: color 0.3s;
+}
+.footer-legal a:hover { color: var(--accentlit) }
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(24px) }
+  to   { opacity:1; transform:translateY(0) }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────
+   RESPONSIVE
+───────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .services-grid { grid-template-columns: repeat(3, 1fr) }
+  .svc:nth-child(5n) { border-right: 1px solid var(--line) }
+  .svc:nth-child(3n) { border-right: none }
+  .about-inner { grid-template-columns: 1fr; gap: 4rem }
+  .faq-inner { grid-template-columns: 1fr; gap: 3rem }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 2.5rem }
+}
+
+@media (max-width: 800px) {
+  .plans { grid-template-columns: 1fr }
+  .plan { border-right: none; border-bottom: 1px solid var(--line) }
+  .plan:last-child { border-bottom: none }
+  .services-grid { grid-template-columns: repeat(2, 1fr) }
+  .testi-grid { grid-template-columns: 1fr }
+  .testi { border-right: none; border-bottom: 1px solid var(--line) }
+  .testi:last-child { border-bottom: none }
+  .hero-bottom { flex-direction: column; align-items: flex-start }
+  .hero-actions { align-items: flex-start }
+  .hero-stats { flex-direction: column; gap: 0 }
+  .hero-stat { border-right: none; border-bottom: 1px solid var(--line); text-align: left }
+  .nav-links, .nav-cta { display: none }
+  .hamburger { display: flex }
+  .modal-body { padding: 2rem 1.5rem }
+  .modal-head { padding: 2rem 1.5rem 1.5rem }
+  .modal-steps { padding: 1rem 1.5rem }
+  .mf-row { grid-template-columns: 1fr }
+  .mf-group { border-right: none !important }
+  .mf-group.full { grid-column: auto }
+  footer { padding: 3rem 6% 2rem }
+  .footer-top { grid-template-columns: 1fr; gap: 2rem }
+  .section { padding: 5rem 6% }
+  .services-header { flex-direction: column }
+}
+
+@media (max-width: 500px) {
+  .plans { border: none }
+  .plan { border: 1px solid var(--line); margin-bottom: -1px }
+  .services-grid { grid-template-columns: 1fr }
+  .about-pillars { grid-template-columns: 1fr }
+  .pillar:nth-child(even) { border-right: none }
+  .hero-h1 .line2 { padding-left: 0 }
+}
+
+/* Mobile nav menu */
+.mobile-menu {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(250,250,250,0.98);
+  backdrop-filter: blur(20px);
+  z-index: 998;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+}
+.mobile-menu.open { display: flex }
+{SKIP}
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--white);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.mobile-menu a:hover { color: var(--accentlit) }
+.mobile-menu-close {
+  position: absolute;
+  top: 1.5rem; right: 1.5rem;
+  background: none; border: none;
+  color: var(--silver); font-size: 1.5rem; cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <a href="#home" class="nav-logo">EHR<em>M</em>ICH</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Membership</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Apply Now</button>
+  <button class="hamburger" onclick="openMobileMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-menu-close" onclick="closeMobileMenu()">✕</button>
+  <a href="#about" onclick="closeMobileMenu()">About</a>
+  <a href="#services" onclick="closeMobileMenu()">Services</a>
+  <a href="#pricing" onclick="closeMobileMenu()">Membership</a>
+  <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+  <button class="btn-gold" onclick="closeMobileMenu();openModal()" style="font-size:0.65rem;letter-spacing:4px">Apply Now</button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+    <div class="hero-line"></div>
+  </div>
+  <div class="hero-bg-text">EHRMICH</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Elite Artist Management &amp; Development</p>
+    <h1 class="hero-h1">
+      Your Sound.
+      <em class="line2">Our Strategy.</em>
+      <span class="line3">Ehrmich Agency</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">We work exclusively with upcoming, underground, and independent artists who are serious about turning their craft into a career. No shortcuts. No gimmicks. Just results.</p>
+      <div class="hero-actions">
+        <button class="btn-gold" onclick="openModal()">Apply for Membership</button>
+        <button class="btn-ghost" onclick="document.querySelector('#about').scrollIntoView({behavior:'smooth'})">Discover Ehrmich</button>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="hero-stat-n">200+</span><span class="hero-stat-l">Artists Developed</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">3</span><span class="hero-stat-l">Membership Tiers</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">15+</span><span class="hero-stat-l">Core Services</span></div>
+      <div class="hero-stat"><span class="hero-stat-n">48h</span><span class="hero-stat-l">Response Time</span></div>
+    </div>
+  </div>
+  <div class="scroll-cue">
+    <div class="scroll-track"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-text">Artist Development<span>✦</span></span>
+    <span class="ticker-text">Deal Negotiation<span>✦</span></span>
+    <span class="ticker-text">Industry Networking<span>✦</span></span>
+    <span class="ticker-text">Release Strategy<span>✦</span></span>
+    <span class="ticker-text">Brand Growth<span>✦</span></span>
+    <span class="ticker-text">Booking Assistance<span>✦</span></span>
+    <span class="ticker-text">Music Promotion<span>✦</span></span>
+    <span class="ticker-text">Legal Guidance<span>✦</span></span>
+    <span class="ticker-text">Stream Growth<span>✦</span></span>
+    <span class="ticker-text">Content Strategy<span>✦</span></span>
+    <span class="ticker-text">Artist Development<span>✦</span></span>
+    <span class="ticker-text">Deal Negotiation<span>✦</span></span>
+    <span class="ticker-text">Industry Networking<span>✦</span></span>
+    <span class="ticker-text">Release Strategy<span>✦</span></span>
+    <span class="ticker-text">Brand Growth<span>✦</span></span>
+    <span class="ticker-text">Booking Assistance<span>✦</span></span>
+    <span class="ticker-text">Music Promotion<span>✦</span></span>
+    <span class="ticker-text">Legal Guidance<span>✦</span></span>
+    <span class="ticker-text">Stream Growth<span>✦</span></span>
+    <span class="ticker-text">Content Strategy<span>✦</span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about section" id="about">
+  <div class="about-inner">
+    <div class="reveal">
+      <p class="s-label">Who We Are</p>
+      <h2 class="s-title">From Bedroom<br/>To <em>The World</em></h2>
+      <p class="s-body">Ehrmich is a full-service artist management and development agency built specifically for upcoming, underground, and independent artists. We don't wait for opportunities — we engineer them.</p>
+      <blockquote class="about-manifesto">"We treat your music career like a business — because it is one."</blockquote>
+      <p class="s-body">Whether you have 500 listeners or 50,000 — if you're serious, we're serious. Our team provides the infrastructure, strategy, and connections that independent artists rarely have access to.</p>
+      <div class="about-pillars">
+        <div class="pillar"><div class="pillar-n">01</div><div class="pillar-t">Deal Management</div></div>
+        <div class="pillar"><div class="pillar-n">02</div><div class="pillar-t">Industry Networking</div></div>
+        <div class="pillar"><div class="pillar-n">03</div><div class="pillar-t">Stream Growth</div></div>
+        <div class="pillar"><div class="pillar-n">04</div><div class="pillar-t">Brand Architecture</div></div>
+        <div class="pillar"><div class="pillar-n">05</div><div class="pillar-t">Legal Guidance</div></div>
+        <div class="pillar"><div class="pillar-n">06</div><div class="pillar-t">Release Strategy</div></div>
+      </div>
+    </div>
+    <div class="reveal about-visual">
+      <div class="about-visual-card">
+        <div class="about-card-num">01</div>
+        <h3 class="about-card-title">We build serious artists from the ground up</h3>
+        <p class="about-card-body">Every Ehrmich member receives a personalised growth roadmap, direct access to industry connections, and a dedicated team committed to your long-term success. We don't offer templates. We offer transformation.</p>
+        <div class="about-tags">
+          <span class="at">Development</span><span class="at">Monetization</span><span class="at">Promotion</span>
+          <span class="at">Booking</span><span class="at">Content</span><span class="at">Branding</span>
+          <span class="at">Legal</span><span class="at">Strategy</span>
+        </div>
+      </div>
+      <div class="about-accent"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services section" id="services">
+  <div class="services-header reveal">
+    <div>
+      <p class="s-label">What We Do</p>
+      <h2 class="s-title">Full-Spectrum<br/><em>Artist Support</em></h2>
+    </div>
+    <p class="s-body">Every tool an independent artist needs to compete at the highest level — under one roof.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="svc"><div class="svc-n">01</div><span class="svc-icon">◈</span><div class="svc-t">Artist Development</div><div class="svc-d">Personalised roadmaps and growth strategies tailored to your sound and goals.</div></div>
+    <div class="svc"><div class="svc-n">02</div><span class="svc-icon">◈</span><div class="svc-t">Industry Networking</div><div class="svc-d">Connections to labels, A&Rs, producers, booking agents, and influential players.</div></div>
+    <div class="svc"><div class="svc-n">03</div><span class="svc-icon">◈</span><div class="svc-t">Booking Assistance</div><div class="svc-d">Performance opportunities, show outreach, and event placement support.</div></div>
+    <div class="svc"><div class="svc-n">04</div><span class="svc-icon">◈</span><div class="svc-t">Music Promotion</div><div class="svc-d">Playlist pitching, stream strategies, DSP optimisation, release amplification.</div></div>
+    <div class="svc"><div class="svc-n">05</div><span class="svc-icon">◈</span><div class="svc-t">Content Planning</div><div class="svc-d">Content calendars, video coordination, short-form strategy across all platforms.</div></div>
+    <div class="svc"><div class="svc-n">06</div><span class="svc-icon">◈</span><div class="svc-t">Brand Growth</div><div class="svc-d">Visual identity, image direction, press kits, and full brand architecture.</div></div>
+    <div class="svc"><div class="svc-n">07</div><span class="svc-icon">◈</span><div class="svc-t">Collaboration Matching</div><div class="svc-d">Strategic artist and producer pairing to expand your sound and audience.</div></div>
+    <div class="svc"><div class="svc-n">08</div><span class="svc-icon">◈</span><div class="svc-t">Deal Negotiation</div><div class="svc-d">Review and negotiate licensing, distribution, sync, and partnership deals.</div></div>
+    <div class="svc"><div class="svc-n">09</div><span class="svc-icon">◈</span><div class="svc-t">Legal Guidance</div><div class="svc-d">Business structure, contract review, rights management, and industry counsel.</div></div>
+    <div class="svc"><div class="svc-n">10</div><span class="svc-icon">◈</span><div class="svc-t">Release Strategy</div><div class="svc-d">Pre-release planning, rollout timelines, and full album campaign management.</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing section" id="pricing">
+  <div class="pricing-header reveal">
+    <p class="s-label" style="display:inline-flex">Membership</p>
+    <h2 class="s-title">Invest In<br/><em>Your Career</em></h2>
+    <p class="s-body" style="margin:0 auto 2rem">Transparent pricing. No hidden fees. Cancel anytime. All plans include direct WhatsApp access to the Ehrmich team.</p>
+  </div>
+  <div class="currency-switch reveal">
+    <button class="cs-btn active" onclick="setCurr('USD',this)">USD $</button>
+    <button class="cs-btn" onclick="setCurr('NGN',this)">NGN ₦</button>
+    <button class="cs-btn" onclick="setCurr('GBP',this)">GBP £</button>
+    <button class="cs-btn" onclick="setCurr('EUR',this)">EUR €</button>
+  </div>
+  <div class="plans reveal">
+    <div class="plan">
+      <div class="plan-tier">Standard</div>
+      <div class="plan-price-wrap">
+        <span class="plan-price" id="pp-std">$25.99</span>
+        <span class="plan-period">per month · cancel anytime</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Monthly growth roadmap</li>
+        <li>Collaboration recommendations</li>
+        <li>Performance opportunities</li>
+        <li>Branding feedback &amp; direction</li>
+        <li>Stream growth guidance</li>
+        <li>Monthly strategy check-in</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('standard')">Apply via WhatsApp</button>
+    </div>
+    <div class="plan">
+      <div class="plan-tier">Premium</div>
+      <div class="plan-price-wrap">
+        <span class="plan-price" id="pp-pre">$89.99</span>
+        <span class="plan-period">per month · cancel anytime</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Everything in Standard</li>
+        <li>Playlist pitching</li>
+        <li>Content strategy &amp; calendar</li>
+        <li>Producer outreach</li>
+        <li>Negotiation assistance</li>
+        <li>Social media planning</li>
+        <li>Release rollout planning</li>
+        <li>Priority WhatsApp support</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('premium')">Apply via WhatsApp</button>
+    </div>
+    <div class="plan exec">
+      <div class="exec-badge">Elite</div>
+      <div class="plan-tier">Executive</div>
+      <div class="plan-price-wrap">
+        <span class="plan-price" id="pp-exe">$249.99</span>
+        <span class="plan-period">per month · cancel anytime</span>
+      </div>
+      <div class="plan-divider"></div>
+      <ul class="plan-features">
+        <li>Everything in Premium</li>
+        <li>Active deal sourcing</li>
+        <li>Performance booking outreach</li>
+        <li>Brand sponsorship outreach</li>
+        <li>Legal coordination</li>
+        <li>Revenue optimisation</li>
+        <li>Full campaign management</li>
+        <li>Music video coordination</li>
+        <li>Personal branding assistance</li>
+        <li>VIP priority support — direct line</li>
+      </ul>
+      <button class="plan-btn" onclick="openModal('executive')">Apply via WhatsApp</button>
+    </div>
+  </div>
+  <p class="wa-note reveal"><span>◉</span> All applications begin with a WhatsApp conversation — no automated checkout, just a real discussion about your goals.</p>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials section" id="testimonials">
+  <p class="s-label reveal">Artist Stories</p>
+  <h2 class="s-title reveal">Real <em>Results</em></h2>
+  <div class="testi-grid reveal">
+    <div class="testi">
+      <span class="testi-mark">"</span>
+      <p class="testi-text">Before Ehrmich I had no direction. Within three months I had a proper release strategy, two performance opportunities, and producers actively reaching out. This agency is the real deal.</p>
+      <div class="testi-author"><div class="testi-av">AK</div><div><div class="testi-name">Ade K.</div><div class="testi-role">Afrobeats · Premium Member</div></div></div>
+    </div>
+    <div class="testi">
+      <span class="testi-mark">"</span>
+      <p class="testi-text">The collaboration matching alone was worth every penny. They connected me with a producer who helped me create my best work. My monthly listeners doubled in sixty days.</p>
+      <div class="testi-author"><div class="testi-av">JM</div><div><div class="testi-name">Jay M.</div><div class="testi-role">R&amp;B · Executive Member</div></div></div>
+    </div>
+    <div class="testi">
+      <span class="testi-mark">"</span>
+      <p class="testi-text">I was sleeping on the business side of music. Ehrmich helped me understand my rights, register my publishing, and land placements I never thought possible as an indie artist.</p>
+      <div class="testi-author"><div class="testi-av">TS</div><div><div class="testi-name">Temi S.</div><div class="testi-role">Hip-Hop · Standard Member</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq section" id="faq">
+  <div class="faq-inner">
+    <div class="reveal">
+      <p class="s-label">Questions</p>
+      <h2 class="s-title">What Artists<br/><em>Ask Us</em></h2>
+      <p class="s-body">Everything you need to know before taking the next step in your career.</p>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do I need to have released music already? <em class="faq-arrow">+</em></button><div class="faq-a"><p>No. We work with artists at every stage — from those who haven't released anything to artists with existing catalogs. What matters is your commitment and readiness to grow.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How does the WhatsApp application work? <em class="faq-arrow">+</em></button><div class="faq-a"><p>After filling a short form on this site, you'll be redirected to WhatsApp with a pre-filled message. The Ehrmich team will respond to discuss your goals, verify your application, and walk you through payment and onboarding.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I pay for membership? <em class="faq-arrow">+</em></button><div class="faq-a"><p>Payment is handled after your WhatsApp conversation. We accept Nigerian bank transfer, PayPal, Cash App, Zelle, Paystack, and Flutterwave links. No automated checkout — just a real human conversation first.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is there a long-term contract? <em class="faq-arrow">+</em></button><div class="faq-a"><p>No long-term contracts. All memberships are month-to-month. You stay because of the value delivered — not because you're locked in. Cancel anytime with no penalties.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How quickly will I see results? <em class="faq-arrow">+</em></button><div class="faq-a"><p>Most artists begin experiencing tangible changes within 30 days. Significant growth typically follows within 60–90 days of consistent engagement with your plan.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you work with artists outside Nigeria? <em class="faq-arrow">+</em></button><div class="faq-a"><p>Yes. Ehrmich operates globally. We have infrastructure for both Nigerian and international artists, and accept payments from virtually any country.</p></div></div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I upgrade my membership later? <em class="faq-arrow">+</em></button><div class="faq-a"><p>Absolutely. You can upgrade or adjust your plan at any time by messaging the Ehrmich team on WhatsApp. Changes take effect on your next billing cycle.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <span class="footer-logo">EHR<em>M</em>ICH</span>
+      <p class="footer-tagline">Elite artist management and development for serious upcoming artists. Building careers from the ground up.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Agency</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pricing">Membership</a></li>
+        <li><a href="#testimonials">Stories</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2025 Ehrmich Agency. All rights reserved.</span>
+    <div class="footer-legal">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Refunds</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<div class="wa-float">
+  <span class="wa-label">Chat with Ehrmich</span>
+  <button class="wa-float-btn" onclick="openWhatsApp()" title="Chat on WhatsApp">💬</button>
+</div>
+
+<!-- APPLICATION MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal" id="mainModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-head">
+      <div class="modal-eyebrow" id="modalEyebrow">Step 1 of 2 — Select Plan</div>
+      <div class="modal-title" id="modalTitle">Join Ehrmich</div>
+    </div>
+    <div class="modal-steps">
+      <div class="ms active" id="mstep1">Select Plan</div>
+      <div class="ms" id="mstep2">Your Details</div>
+      <div class="ms" id="mstep3">WhatsApp</div>
+    </div>
+    <div class="modal-body">
+
+      <!-- STEP 1 -->
+      <div id="s1">
+        <div class="plan-choices">
+          <div class="plan-choice" onclick="choosePlan('standard',this)">
+            <div><div class="pc-name">Standard</div><div class="pc-desc">Growth essentials for emerging artists</div></div>
+            <div class="pc-price" id="mc-std">$25.99/mo</div>
+          </div>
+          <div class="plan-choice chosen" onclick="choosePlan('premium',this)">
+            <div><div class="pc-name">Premium</div><div class="pc-desc">Full toolkit for serious artists</div></div>
+            <div class="pc-price" id="mc-pre">$89.99/mo</div>
+          </div>
+          <div class="plan-choice" onclick="choosePlan('executive',this)">
+            <div><div class="pc-name">Executive — Elite</div><div class="pc-desc">White-glove management service</div></div>
+            <div class="pc-price" id="mc-exe">$249.99/mo</div>
+          </div>
+        </div>
+        <button class="modal-btn-primary" onclick="goToStep(2)">Continue →</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="s2" style="display:none">
+        <p style="font-size:0.78rem;color:var(--silver);font-weight:300;margin-bottom:1.5rem;line-height:1.8">Tell us a little about yourself. This helps us prepare before our WhatsApp conversation.</p>
+        <div class="mform">
+          <div class="mf-row">
+            <div class="mf-group"><div class="mf-label">Full Name</div><input type="text" id="f-name" placeholder="Your legal name" required/></div>
+            <div class="mf-group"><div class="mf-label">Artist / Stage Name</div><input type="text" id="f-artist" placeholder="Your stage name"/></div>
+          </div>
+          <div class="mf-row">
+            <div class="mf-group"><div class="mf-label">Email Address</div><input type="email" id="f-email" placeholder="you@email.com" required/></div>
+            <div class="mf-group"><div class="mf-label">Phone / WhatsApp</div><input type="tel" id="f-phone" placeholder="+44 000 000 0000"/></div>
+          </div>
+          <div class="mf-row">
+            <div class="mf-group"><div class="mf-label">Instagram Handle</div><input type="text" id="f-ig" placeholder="@yourusername"/></div>
+            <div class="mf-group"><div class="mf-label">Country</div><input type="text" id="f-country" placeholder="Your country"/></div>
+          </div>
+          <div class="mf-row">
+            <div class="mf-group"><div class="mf-label">City</div><input type="text" id="f-city" placeholder="Your city"/></div>
+            <div class="mf-group" style="border-right:none"><div class="mf-label">Selected Plan</div><input type="text" id="f-plan-display" readonly style="cursor:not-allowed;opacity:0.6"/></div>
+          </div>
+        </div>
+        <button class="modal-btn-primary" onclick="submitAndWhatsApp()">Submit &amp; Open WhatsApp →</button>
+        <button class="modal-btn-back" onclick="goToStep(1)">← Back</button>
+      </div>
+
+      <!-- STEP 3 -->
+      <div id="s3" style="display:none">
+        <div class="wa-step">
+          <span class="wa-step-icon">✅</span>
+          <div class="wa-step-title">Details Received</div>
+          <p class="wa-step-body">Your information has been noted. Click below to open WhatsApp — your message is pre-filled. Just press send and the Ehrmich team will take it from there.</p>
+          <a href="#" id="waLink" class="wa-big-btn" target="_blank">💬 &nbsp; Open WhatsApp Now</a>
+          <p style="font-size:0.72rem;color:var(--silver);font-weight:300;margin-top:1.5rem">Prefer email? Reach us at <a href="mailto:nwguvictor@gmail.com" style="color:var(--accentlit)">nwguvictor@gmail.com</a></p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── Config ── */
+var WA_NUMBER = '447925496361';
+var selectedPlan = 'premium';
+var currentCurr = 'USD';
+
+var priceMap = {
+  USD: { std:'$25.99', pre:'$89.99', exe:'$249.99', mstd:'$25.99/mo', mpre:'$89.99/mo', mexe:'$249.99/mo' },
+  NGN: { std:'₦30,000', pre:'₦55,000', exe:'₦85,000', mstd:'₦30,000/mo', mpre:'₦55,000/mo', mexe:'₦85,000/mo' },
+  GBP: { std:'£19.99', pre:'£69.99', exe:'£199.99', mstd:'£19.99/mo', mpre:'£69.99/mo', mexe:'£199.99/mo' },
+  EUR: { std:'€23.99', pre:'€79.99', exe:'€229.99', mstd:'€23.99/mo', mpre:'€79.99/mo', mexe:'€229.99/mo' }
+};
+
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function $(id) { return document.getElementById(id); }
+
+/* ── Currency ── */
+function setCurr(c, btn) {
+  currentCurr = c;
+  document.querySelectorAll('.cs-btn').forEach(function(b) { b.classList.remove('active'); });
+  if (btn) btn.classList.add('active');
+  var p = priceMap[c];
+  var ids = ['pp-std','pp-pre','pp-exe','mc-std','mc-pre','mc-exe'];
+  var vals = [p.std, p.pre, p.exe, p.mstd, p.mpre, p.mexe];
+  ids.forEach(function(id, i) { var el = $(id); if (el) el.textContent = vals[i]; });
+  updatePlanDisplay();
+}
+
+function updatePlanDisplay() {
+  var p = priceMap[currentCurr];
+  var map = { standard: p.std, premium: p.pre, executive: p.exe };
+  var el = $('f-plan-display');
+  if (el) el.value = capitalize(selectedPlan) + ' — ' + map[selectedPlan] + '/mo';
+}
+
+/* ── Plan picker (modal) ── */
+function choosePlan(plan, el) {
+  selectedPlan = plan;
+  document.querySelectorAll('.plan-choice').forEach(function(c) { c.classList.remove('chosen'); });
+  el.classList.add('chosen');
+  updatePlanDisplay();
+}
+
+/* ── Open modal ── */
+function openModal(plan) {
+  if (plan) {
+    selectedPlan = plan;
+    var idx = ['standard','premium','executive'].indexOf(plan);
+    document.querySelectorAll('.plan-choice').forEach(function(c, i) {
+      c.classList.toggle('chosen', i === idx);
+    });
+  }
+  updatePlanDisplay();
+  goToStep(1);
+  var bg = $('modalBg');
+  if (bg) { bg.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+
+function closeModal() {
+  var bg = $('modalBg');
+  if (bg) bg.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+/* ── Step navigation ── */
+function goToStep(n) {
+  [1,2,3].forEach(function(i) {
+    var el = $('s' + i);
+    if (el) el.style.display = (i === n) ? 'block' : 'none';
+  });
+  var labels = ['1 of 2 — Select Plan', '2 of 2 — Your Details', 'Redirecting to WhatsApp'];
+  var titles  = ['Join Ehrmich', 'Tell Us About Yourself', 'Almost There'];
+  var ey = $('modalEyebrow'); if (ey) ey.textContent = 'Step ' + labels[n-1];
+  var ti = $('modalTitle');   if (ti) ti.textContent = titles[n-1];
+  document.querySelectorAll('.ms').forEach(function(s, i) {
+    s.classList.remove('active','done');
+    if (i+1 < n) s.classList.add('done');
+    else if (i+1 === n) s.classList.add('active');
+  });
+  if (n === 1 || n === 2) updatePlanDisplay();
+}
+
+/* ── Submit form + open WhatsApp ── */
+function submitAndWhatsApp() {
+  var name    = ($('f-name')    || {value:''}).value.trim();
+  var artist  = ($('f-artist')  || {value:''}).value.trim();
+  var email   = ($('f-email')   || {value:''}).value.trim();
+  var phone   = ($('f-phone')   || {value:''}).value.trim();
+  var ig      = ($('f-ig')      || {value:''}).value.trim();
+  var country = ($('f-country') || {value:''}).value.trim();
+  var city    = ($('f-city')    || {value:''}).value.trim();
+
+  if (!name || !email) {
+    alert('Please fill in your name and email before continuing.');
+    return;
+  }
+
+  var planLabel = capitalize(selectedPlan);
+  var priceKey  = selectedPlan === 'standard' ? 'std' : selectedPlan === 'premium' ? 'pre' : 'exe';
+  var price     = priceMap[currentCurr][priceKey];
+
+  var msg = [
+    'Hello Ehrmich! I want to apply for the *' + planLabel + ' Plan* (' + price + '/month).',
+    '',
+    '*My Details:*',
+    '• Name: ' + name,
+    artist  ? '• Artist Name: ' + artist  : null,
+    '• Email: ' + email,
+    phone   ? '• Phone: '     + phone     : null,
+    ig      ? '• Instagram: ' + ig        : null,
+    country ? '• Country: '   + country   : null,
+    city    ? '• City: '      + city      : null,
+    '',
+    'Looking forward to discussing how Ehrmich can help grow my career.'
+  ].filter(Boolean).join('\n');
+
+  var waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg);
+  var waLink = $('waLink'); if (waLink) waLink.href = waUrl;
+
+  goToStep(3);
+  setTimeout(function() { window.open(waUrl, '_blank'); }, 900);
+}
+
+/* ── Floating WA button ── */
+function openWhatsApp() {
+  var msg = "Hello Ehrmich! I'd like to learn more about your artist management services.";
+  window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(msg), '_blank');
+}
+
+/* ── FAQ accordion ── */
+function toggleFaq(btn) {
+  var item = btn.parentElement;
+  var open = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(function(i) { i.classList.remove('open'); });
+  if (!open) item.classList.add('open');
+}
+
+/* ── Mobile menu ── */
+function openMobileMenu()  { var m=$('mobileMenu'); if(m){m.classList.add('open');   document.body.style.overflow='hidden';} }
+function closeMobileMenu() { var m=$('mobileMenu'); if(m){m.classList.remove('open');document.body.style.overflow='';} }
+
+/* ── On DOM ready: attach passive listeners + detect currency ── */
+document.addEventListener('DOMContentLoaded', function() {
+
+  /* Nav shrink on scroll */
+  window.addEventListener('scroll', function() {
+    var nav = $('mainNav');
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* Close modal on backdrop click */
+  var bg = $('modalBg');
+  if (bg) bg.addEventListener('click', function(e) { if (e.target === bg) closeModal(); });
+
+  /* Close modal on Escape */
+  document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeModal(); });
+
+  /* Scroll-reveal */
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var ro = new IntersectionObserver(function(entries) {
+      entries.forEach(function(e) {
+        if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); }
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function(el) { ro.observe(el); });
+  } else {
+    reveals.forEach(function(el) { el.classList.add('visible'); });
+  }
+
+  /* Auto currency by timezone */
+  try {
+    var tz   = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    var btns = document.querySelectorAll('.cs-btn');
+    if (tz.includes('Africa/Lagos') || tz.includes('Africa/Abuja') || tz.includes('Africa/Kano')) {
+      setCurr('NGN', btns[1]);
+    } else if (tz.includes('Europe/London')) {
+      setCurr('GBP', btns[2]);
+    } else if (tz.startsWith('Europe/')) {
+      setCurr('EUR', btns[3]);
+    }
+  } catch(e) {}
+
+});
+</script>
+</body>
+</html>
